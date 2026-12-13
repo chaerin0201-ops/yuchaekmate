@@ -54,6 +54,13 @@
 - **태그는 관리자 폼에서 `"a, b"` 문자열로 저장된다.** 카드 템플릿은 배열을 기대하므로 `tagList()`로 정규화해서 쓴다. 이걸 빠뜨리면 `p.tags.map is not a function`으로 렌더링 전체가 죽고 예시 데이터가 그대로 남아 "저장했는데 반영이 안 된다"처럼 보인다.
 - 관리자 페이지에는 로그인이 없다. Firestore 규칙이 열려 있다면 주소를 아는 사람은 누구나 콘텐츠를 고칠 수 있다.
 
+## 방문 집계 (site-track.js)
+
+- 공개 페이지는 `</body>` 앞의 `<script src="/site-track.js" defer></script>`로 익명 방문을 Firestore `landing_events`에 남긴다. **새 공개 페이지를 만들면 이 줄도 넣을 것.**
+- `/start` 계열 랜딩은 파일 안에 자체 추적이 있으므로 넣지 않는다 (이중 집계). 관리자 페이지에도 넣지 않는다.
+- `yucheckmate.com`에서만 기록하므로 로컬 미리보기는 통계에 섞이지 않는다.
+- 매일 오후 3시 예약 작업 `yuchaekmate-daily-stats`가 이 기록과 `consult`·`report` 건수를 로그인 없이 읽는다. Firestore 규칙을 잠글 때 이 작업도 함께 고쳐야 한다.
+
 ## 참고
 
 - 주요 페이지 파일: `index.html`(랜딩), `yuchaekmate_*.html`(하위 페이지들), `yuchaekmate_admin.html`(관리자용으로 보임 — 다크 전환 대상에서 제외)
