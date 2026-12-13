@@ -21,7 +21,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://www.yucheckmate.com/yuchaekmate_expert#person",
+  "@id": "https://www.yucheckmate.com/#kim-chaerin",
   "image": "https://www.yucheckmate.com/expert-portrait.jpg",
   "name": "김채린",
   "alternateName": "김채린 변호사",
@@ -29,6 +29,7 @@
   "description": "상간소송을 주요 업무로 취급하는 변호사. 대형로펌 가사전담팀 출신, 유책메이트 대표.",
   "worksFor": {
     "@type": "LegalService",
+    "@id": "https://www.yucheckmate.com/#legalservice",
     "name": "유책메이트",
     "url": "https://www.yucheckmate.com/"
   },
@@ -180,8 +181,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   }
 
   .expert-hero-photo {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -236,7 +235,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   }
 
   .expert-hero-right {
-    padding: 56px clamp(28px, 4vw, 72px);
+    padding: 80px 80px 80px 72px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -282,7 +281,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     font-weight: 300;
     color: rgba(244,239,234,0.65);
     line-height: 2;
-    margin: 18px 0 26px;
+    margin: 28px 0 44px;
     max-width: 480px;
   }
 
@@ -292,7 +291,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 2px;
-    margin-bottom: 0;
+    margin-bottom: 48px;
   }
 
   .expert-hero-point {
@@ -314,7 +313,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     margin-bottom: 14px;
   }
 
-  .expert-hero-point-icon svg { width: 16px; height: 16px; stroke: var(--burgundy-on-dark); fill: none; stroke-width: 1.5; }
+  .expert-hero-point-icon svg { width: 13px; height: 13px; stroke: var(--burgundy); fill: none; stroke-width: 1.5; }
 
   .expert-hero-point h4 { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 8px; line-height: 1.4; }
   .expert-hero-point p { font-size: 11.5px; font-weight: 300; color: rgba(244,239,234,0.5); line-height: 1.7; }
@@ -570,14 +569,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
    모바일 반응형
 ══════════════════════════════ */
 
-@media (min-width: 769px) and (max-width: 1120px) {
-  .expert-hero-points { grid-template-columns: 1fr; }
-  .expert-hero-point { padding: 12px 16px; }
-  .expert-hero-point-icon { display: none; }
-  .expert-hero-left { background: var(--ink); }
-  .expert-hero-photo { object-fit: contain; object-position: center; }
-}
-
 /* 태블릿 (max-width: 1024px) */
 @media (max-width: 1024px) {
   nav { padding: 0 24px !important; }
@@ -832,7 +823,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   .expert-hero { grid-template-columns: 1fr !important; min-height: auto !important; padding-top: 56px !important; }
   .expert-hero-left { height: auto !important; min-height: unset !important; overflow: visible !important; display: flex !important; flex-direction: column !important; background: var(--ink) !important; }
   .expert-hero-photo-bg { display: none !important; }
-  .expert-hero-photo { position: static !important; width: 100% !important; height: 84vw !important; object-fit: cover !important; object-position: top center !important; mix-blend-mode: normal !important; filter: none !important; }
+  .expert-hero-photo { position: static !important; width: 100% !important; height: auto !important; object-fit: contain !important; object-position: top center !important; mix-blend-mode: normal !important; filter: none !important; }
   .expert-hero-photo-overlay { display: none !important; }
   .expert-hero-nameplate { position: static !important; display: block !important; width: 100% !important; background: rgba(44,44,44,0.95) !important; text-align: center !important; padding: 0 !important; }
   .expert-hero-nameplate-inner { display: block !important; width: 100% !important; background: none !important; backdrop-filter: none !important; border-top: 2px solid #721B29 !important; padding: 16px 20px !important; }
@@ -840,7 +831,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   .expert-eyebrow { display: none !important; }
   .expert-hero-right { padding: 32px 20px 48px !important; }
   .expert-hero-title { font-size: 28px !important; line-height: 1.4 !important; }
-  .expert-hero-desc { font-size: 14px !important; margin: 16px 0 24px !important; }
+  .expert-hero-desc { font-size: 13px !important; margin: 20px 0 32px !important; }
   .expert-hero-points { grid-template-columns: 1fr !important; gap: 2px !important; }
   .expert-hero-point { padding: 20px 16px !important; }
 
@@ -870,7 +861,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 }</style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="stylesheet" href="subpage-theme.css?v=11">
-<link rel="stylesheet" href="/intro-actions.css">
 </head>
 <body>
 
@@ -994,9 +984,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <section class="expert-hero">
   <div class="expert-hero-left">
     <div class="expert-hero-photo-bg"></div>
-    <img class="expert-hero-photo" src="/expert-portrait.jpg" alt="법률사무소 리그 김채린 변호사"
-         srcset="/expert-photo-sm.jpg 500w, /expert-portrait.jpg 1692w"
-         sizes="(max-width: 768px) 100vw, 45vw" width="1692" height="2000" fetchpriority="high">
+    <img class="expert-hero-photo" src="/expert-portrait.jpg" fetchpriority="high" alt="김채린 변호사">
     <div class="expert-hero-photo-overlay"></div>
     <div class="expert-hero-nameplate">
       <div class="expert-hero-nameplate-inner">
@@ -1009,19 +997,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   <div class="expert-hero-right">
     <div class="expert-eyebrow">
       <div class="expert-eyebrow-line"></div>
-      <div class="expert-eyebrow-text">법률사무소 리그 · 서울 서초구</div>
+      <div class="expert-eyebrow-text">Expert Introduction</div>
     </div>
 
-    <h1 class="expert-hero-title">김채린 변호사<br><em>상간소송</em> 상담과 대리</h1>
+    <h1 class="expert-hero-title">
+      상간소송은<br>
+      <em>전략</em>이<br>
+      결과를 만듭니다
+    </h1>
+
     <p class="expert-hero-desc">
-      위자료를 청구하려면 어떤 증거가 필요할까요?<br>
-      소장을 받았다면 어디부터 확인해야 할까요?<br>
-      <strong>김채린 변호사</strong>가 대화 기록과 사건 경위를 직접 검토하고, 합의와 소송 중 어떤 방법이 적합한지 함께 살펴봅니다.
+      상간 사건은 단순한 법률 분쟁이 아닙니다. 감정이 복잡하게 얽힌 분쟁이며, 사건의 구조와 증거를 정확하게 분석하고 <strong>전략적으로 대응해야 결과가 달라집니다.</strong><br><br>
+      유책메이트 대표 김채린 변호사는 대형로펌 가사전담팀 출신으로, 상담부터 전략 설계, 소송 수행까지 모든 절차를 직접 수행하며 사건을 밀착 관리합니다.
     </p>
-    <div class="intro-actions">
-      <a href="/yuchaekmate_consult">상담 방법 보기</a>
-      <a href="#profile">학력과 경력</a>
-    </div>
 
     <div class="expert-hero-points">
       <div class="expert-hero-point">
@@ -1035,8 +1023,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         <div class="expert-hero-point-icon">
           <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
         </div>
-        <h4>원고·피고별 준비</h4>
-        <p>원고의 청구 근거와 피고가 다툴 부분을 증거별로 정리합니다.</p>
+        <h4>사건별 전략 설계</h4>
+        <p>구조와 목표에 따라 사건별로 완전히 다른 맞춤 전략을 제시합니다.</p>
       </div>
       <div class="expert-hero-point">
         <div class="expert-hero-point-icon">
@@ -1050,12 +1038,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 </section>
 
 <!-- PROFILE -->
-<section id="profile" class="profile-section reveal">
+<section class="profile-section reveal">
   <div class="profile-panel">
     <div class="profile-intro">
-      <h2>김채린 변호사 약력</h2>
+      <h2>김채린 변호사</h2>
       <p class="profile-intro-desc">
-        법무법인 대륜 가사전담팀을 거쳐 현재 서울 서초구 법률사무소 리그에서 상간소송과 합의 업무를 맡고 있습니다.
+        대형로펌 가사전담팀 출신, 풍부한 사건경험을 바탕으로 상간 사건의 민감성과 구조를 정확히 파악하고, 의뢰인의 목적에 따라 가장 현실적이고 효과적인 대응 전략을 설계합니다.
       </p>
     </div>
     <div class="profile-facts">
