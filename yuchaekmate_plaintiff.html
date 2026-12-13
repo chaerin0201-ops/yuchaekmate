@@ -669,7 +669,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 }</style>
 </style>
 
-<link rel="stylesheet" href="subpage-theme.css?v=10">
+<link rel="stylesheet" href="subpage-theme.css?v=11">
 
 <body>
 
@@ -740,10 +740,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       <a href="yuchaekmate_success">성공사례&amp;고객후기</a>
     </li>
     <li class="nav-item">
-      <a href="yuchaekmate_calculator">위자료, 얼마 받을까?</a>
+      <a href="yuchaekmate_calculator">무료 자가진단</a>
     </li>
   </ul>
-  <a href="yuchaekmate_consult" class="nav-cta-btn">상담 신청</a>
+  <a href="yuchaekmate_apply_consult#plaintiff" class="nav-cta-btn">상담 신청</a>
   <button class="mob-btn" id="mob-btn" onclick="toggleMobMenu()" aria-label="메뉴 열기">
     <span></span><span></span><span></span>
   </button>
@@ -784,9 +784,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <a href="yuchaekmate_success" class="mob-menu-link">성공사례 &amp; 고객후기</a>
   </div>
   <div class="mob-menu-section">
-    <a href="yuchaekmate_calculator" class="mob-menu-link">위자료, 얼마 받을까?</a>
+    <a href="yuchaekmate_calculator" class="mob-menu-link">무료 자가진단</a>
   </div>
-  <a href="yuchaekmate_consult" class="mob-menu-cta">온라인 상담 신청</a>
+  <a href="yuchaekmate_apply_consult#plaintiff" class="mob-menu-cta">온라인 상담 신청</a>
 </div>
 
 <!-- HERO -->
@@ -800,7 +800,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       유책메이트 원고 맞춤형 풀케어 패키지는 <strong>사건 진단부터 전략 설계, 증거 보강, 소송 수행, 판결 선고까지</strong> 전 과정을 대표 변호사가 직접 수행합니다.
     </p>
     <div class="hero-btns">
-      <a href="yuchaekmate_consult" class="btn-primary">상담 신청</a>
+      <a href="yuchaekmate_apply_consult#plaintiff" class="btn-primary">상담 신청</a>
       <a href="#service" class="btn-ghost">서비스 자세히 보기</a>
     </div>
   </div>
@@ -993,7 +993,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <p>유책메이트는 소송 전 사건 진단부터 전략 수립, 서면 작성, 재판 대응, 합의 협상까지 사건 전 과정을 원고의 목표에 맞추어 체계적으로 관리합니다.<br>사건의 흐름에 따라 법원 제출 서면과 합의 대응은 제한 없이 진행하여, 위자료 극대화를 위한 최적의 결과를 도출합니다.</p>
   </div>
   <div class="cta-btns reveal reveal-delay-2">
-    <a href="yuchaekmate_consult" class="btn-white">상담 신청</a>
+    <a href="yuchaekmate_apply_consult#plaintiff" class="btn-white">상담 신청</a>
   </div>
 </div>
 
@@ -1032,7 +1032,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         <li><a href="https://blog.naver.com/affairs152" target="_blank" rel="noopener">네이버 블로그</a></li>
         <li><a href="yuchaekmate_success">성공사례&amp;고객후기</a></li>
         <li><a href="yuchaekmate_consult">상담 신청</a></li>
-        <li><a href="yuchaekmate_calculator">위자료 계산기</a></li>
+        <li><a href="yuchaekmate_calculator">상담 준비 자가진단</a></li>
       </ul>
     </div>
   </div>
@@ -1082,6 +1082,8 @@ function toggleMobMenu() {
   if (!btn || !menu) return;
   btn.classList.toggle('open');
   menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(menu.classList.contains('open')));
+  btn.setAttribute('aria-label', menu.classList.contains('open') ? '메뉴 닫기' : '메뉴 열기');
   document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
 }
 </script>

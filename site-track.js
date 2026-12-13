@@ -21,7 +21,7 @@
     if (/daum\.net$/.test(host)) return '다음';
     if (/lawtalk\.co\.kr$/.test(host)) return '로톡';
     if (/kakao\.com$/.test(host)) return '카카오';
-    return host || '직접 접속';
+    return host ? '기타 유입' : '직접 접속';
   }
 
   // 첫 페이지의 유입 경로를 방문이 끝날 때까지 유지한다.
@@ -44,7 +44,7 @@
   var sent = {};
 
   function log(name) {
-    if (sent[name]) return;
+    if (sent[name] && !/^(form_|notification_)/.test(name)) return;
     sent[name] = true;
     var now = new Date();
     try {
@@ -65,6 +65,8 @@
     } catch (e) {}
   }
 
+  const allowed = ['form_attempt','form_delayed','form_error','form_submit','notification_error','check_start','check_complete','quote_open','quote_consult'];
+  window.trackSiteEvent = name => { if (allowed.includes(name)) log(name); };
   log('page_view');
 
   document.addEventListener('click', function (e) {

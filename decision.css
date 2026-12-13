@@ -1,0 +1,51 @@
+/* 상황별 준비 점검, 비용 계산, 리포트 견본 */
+.decision{color:#f7f2eb;max-width:900px;margin:auto;width:100%;padding:125px 38px 96px;line-height:1.7}
+.decision header p,.decision p,.decision li{font-size:16px;color:#d9d3cf;line-height:1.85}
+.decision .kicker,.kicker{font:500 13px 'Noto Sans KR',sans-serif;color:#d1b687;letter-spacing:.09em}
+.decision h1,.decision h2{font:500 clamp(25px,3.1vw,40px)/1.48 'Noto Serif KR',serif;margin:14px 0}
+.decision h3{margin:28px 0 8px;color:#e7cfa9;font-size:18px}
+.decision .fine{font-size:14px;color:#c1b9b5;margin-top:14px}
+.decision .actions,#steps,.decision .choices{display:flex;flex-wrap:wrap;gap:10px}
+#steps{margin:32px 0 0;scroll-margin-top:95px;gap:5px}
+#steps span{flex:1;border-top:3px solid #504743;padding:10px 0;color:#b5adaa;font-size:14px}
+#steps .filled{border-color:#d5b780;color:#efdcb9}
+.decision form,.decision .sheet{background:#1e1c1c;border:1px solid #443b35;padding:clamp(18px,3vw,34px);margin-top:12px}
+.decision fieldset{border:0;margin:0 0 24px;min-width:0;padding:0}
+.decision legend{font-weight:500;font-size:18px;color:white;margin-bottom:14px}
+.decision .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.decision label,.decision .actions a,.decision .actions button,.case-tools button{display:flex;align-items:center;gap:10px;padding:13px 16px;font:inherit;color:#fff;border:1px solid #5c5551;background:#262324;cursor:pointer;text-decoration:none;min-height:49px}
+.decision label:has(:checked),.decision label:hover,.decision .actions a:hover,.case-tools button[aria-pressed=true]{background:#40242c;border-color:#db9eab}
+.decision input{width:17px;height:17px;accent-color:#ac3b51;flex-shrink:0}
+.decision label small{margin-left:auto;color:#ecd5ae;white-space:nowrap}
+.decision .actions{margin-top:26px}
+.decision .actions .wine{background:#92223b;border-color:#ac3b51;justify-content:center;font-weight:500}
+.decision .actions [hidden]{display:none}
+.decision .actions .wine:hover{background:#ae334e}
+.decision #questions:focus{outline:none}
+.decision progress{width:100%;accent-color:#d1b687;height:10px;margin-bottom:18px}
+.decision ul{padding-left:20px;margin-top:12px}
+.decision li{margin-bottom:6px}
+.decision .guide-link{display:inline-block;margin-top:18px;color:#e9c1c9}
+#estimate,#sample{scroll-margin-top:72px;padding:30px 0 55px}
+#sample{padding:60px 24px}
+#sample .sheet{background:#f6f1e9;border-left:5px solid #8e2237}
+#sample .sheet h3{color:#722037;margin-top:16px}
+#sample .sheet p{color:#38322e}
+#estimate output{font:500 26px 'Noto Serif KR',serif;color:#f4d3b0;display:block}
+#estimate select{background:#292525;color:white;font:inherit;padding:7px}
+.case-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px}
+.case-tools input{padding:12px 14px;color:white;background:#222;border:1px solid #666;font-size:16px;flex:1;min-width:180px}
+.case-tools button{font-size:14px}
+@media(max-width:680px){
+  .decision{padding:96px 18px 80px}
+  .decision .choices{grid-template-columns:1fr;gap:8px}
+  .decision label,.decision .actions a,.decision .actions button{font-size:15px;padding:12px}
+  #steps span{font-size:12px;text-align:center}
+  .decision header p,.decision p,.decision li{font-size:15px}
+  .decision legend{font-size:17px}
+  .decision .actions .wine{flex:1}
+  .case-tools input{flex-basis:100%}
+  #estimate label{flex-wrap:wrap}
+}
+
+.success-card:not([href]) .card-arrow{display:none}

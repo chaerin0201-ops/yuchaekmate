@@ -173,6 +173,7 @@ footer { margin-top: 52px; padding: 30px 22px 28px; text-align: center; font-siz
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
+<script src="/application.js" defer></script>
 </head>
 <body>
 
@@ -286,7 +287,7 @@ footer { margin-top: 52px; padding: 30px 22px 28px; text-align: center; font-siz
       <p class="no-obligation">신청한다고 선임해야 하는 것은 아닙니다.</p>
       <p class="flow">신청 → 변호사 직접 연락 → 전략 안내</p>
       <a class="kakao-alt form-kakao" href="https://open.kakao.com/o/sl0hQiEh" target="_blank" rel="noopener">💬 전화가 부담되면 카톡으로 문의</a>
-      <p class="privacy-tiny">수집 항목: 연락처 · 이용 목적: 상담 연락</p>
+      <p class="privacy-tiny">수집 항목: 연락처, 연락 방식, 선택한 상황 · 이용 목적: 상담 연락</p>
     </form>
   </section>
 
@@ -340,6 +341,7 @@ document.querySelectorAll('#status-chips .chip').forEach(function (chip) {
 
 function handleAdSubmit(e) {
   e.preventDefault();
+  if (e.target.getAttribute('aria-busy') === 'true') return false;
   var name = '(성함 미기재)';
   var phone = document.getElementById('ad-phone').value.trim();
   var status = document.getElementById('ad-status').value;
@@ -347,11 +349,6 @@ function handleAdSubmit(e) {
   var agree = document.getElementById('ad-agree').checked;
   if (!phone) { alert('연락처를 입력해주세요.'); return false; }
   if (!agree) { alert('개인정보 수집·이용에 동의해주세요.'); return false; }
-  if (window.logLandingEvent) window.logLandingEvent('form_submit');
-
-  var btn = e.target.querySelector('button[type=submit]');
-  btn.textContent = '전송 중...';
-  btn.disabled = true;
 
   var desc = '상황: ' + (status || '미선택') + ' / 연락방식: ' + contact;
   var data = {
@@ -361,36 +358,27 @@ function handleAdSubmit(e) {
     createdAt: new Date().toLocaleString('ko-KR')
   };
 
+  if (!window.saveApplication) {
+    alert('신청 기능을 불러오지 못했습니다. 다시 시도하거나 050-5674-6192로 문의해 주세요.');
+    return false;
+  }
   function onDone() {
     e.target.reset();
     document.getElementById('ad-status').value = '';
     document.querySelectorAll('#status-chips .chip').forEach(function (c) { c.classList.remove('on'); });
-    var toast = document.getElementById('ad-toast');
-    toast.classList.add('show');
-    setTimeout(function () { toast.classList.remove('show'); }, 3000);
-    btn.textContent = '상담 신청하기';
-    btn.disabled = false;
   }
-
-  var emailP = (window.emailjs)
-    ? emailjs.send('service_520am9z', 'template_ma8e5yb', Object.assign({}, data, { to_email: 'lawleague175@naver.com', email: '', type: '광고 랜딩 상담', desc: desc })).catch(function (err) { console.warn('EmailJS:', err); })
-    : Promise.resolve();
-
-  var fbP = (window.__fbReady && window.__db)
-    ? window.__add(window.__col(window.__db, 'consult'), data).catch(function (err) { console.warn('Firebase:', err); })
-    : Promise.resolve();
-
-  var timeout = new Promise(function (resolve) { setTimeout(resolve, 3000); });
-  Promise.race([Promise.all([emailP, fbP]), timeout]).then(onDone);
+  window.saveApplication(e.target, 'consult', data, onDone, () =>
+    emailjs.send('service_520am9z', 'template_ma8e5yb', Object.assign({}, data, { to_email: 'lawleague175@naver.com', email: '', type: '광고 랜딩 상담', desc: desc })));
   return false;
 }
 </script>
 <script>
 // 랜딩 행동 추적: 방문·스크롤·폼 시작·제출·버튼 클릭을 landing_events 컬렉션에 기록
 (function () {
+  if (!/(^|\.)yucheckmate\.com$/.test(location.hostname)) return;
   var sent = {};
   function logEvent(name) {
-    if (sent[name]) return;
+    if (sent[name] && !/^(form_|notification_)/.test(name)) return;
     sent[name] = true;
     var tries = 0;
     (function write() {

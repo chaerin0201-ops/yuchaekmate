@@ -669,7 +669,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 }</style>
 </style>
 
-<link rel="stylesheet" href="subpage-theme.css?v=10">
+<link rel="stylesheet" href="subpage-theme.css?v=11">
 
 <body>
 
@@ -740,10 +740,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       <a href="yuchaekmate_success">성공사례&amp;고객후기</a>
     </li>
     <li class="nav-item">
-      <a href="yuchaekmate_calculator">위자료, 얼마 받을까?</a>
+      <a href="yuchaekmate_calculator">무료 자가진단</a>
     </li>
   </ul>
-  <a href="yuchaekmate_consult" class="nav-cta-btn">상담 신청</a>
+  <a href="yuchaekmate_apply_consult#writing" class="nav-cta-btn">상담 신청</a>
   <button class="mob-btn" id="mob-btn" onclick="toggleMobMenu()" aria-label="메뉴 열기">
     <span></span><span></span><span></span>
   </button>
@@ -784,9 +784,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <a href="yuchaekmate_success" class="mob-menu-link">성공사례 &amp; 고객후기</a>
   </div>
   <div class="mob-menu-section">
-    <a href="yuchaekmate_calculator" class="mob-menu-link">위자료, 얼마 받을까?</a>
+    <a href="yuchaekmate_calculator" class="mob-menu-link">무료 자가진단</a>
   </div>
-  <a href="yuchaekmate_consult" class="mob-menu-cta">온라인 상담 신청</a>
+  <a href="yuchaekmate_apply_consult#writing" class="mob-menu-cta">온라인 상담 신청</a>
 </div>
 
 <!-- HERO -->
@@ -799,7 +799,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       상간소송의 승패는 서면의 완성도에서 갈립니다. 재판부가 이해할 수 있는 구조로 상간소송 핵심 요건에 맞추어 사실관계를 정리하고, 증거와 법리를 설계해 설득력 있는 서면을 제출하여야 할 필요가 있습니다.
     </p>
     <div class="hero-btns">
-      <a href="yuchaekmate_apply_consult" class="btn-primary">서면 작성 의뢰하기</a>
+      <a href="yuchaekmate_apply_consult#writing" class="btn-primary">서면 작성 의뢰하기</a>
       <a href="#service" class="btn-ghost">서비스 자세히 보기</a>
     </div>
   </div>
@@ -988,7 +988,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <p>재판부가 사건을 바라보는 프레임을 만드는 핵심 전략 문서.<br>감정이 아니라, 설득력 있는 구조로 대응하십시오.</p>
   </div>
   <div class="cta-btns reveal reveal-delay-2">
-    <a href="yuchaekmate_apply_consult" class="btn-white">서면 작성 의뢰하기</a>
+    <a href="yuchaekmate_apply_consult#writing" class="btn-white">서면 작성 의뢰하기</a>
   </div>
 </div>
 
@@ -1027,7 +1027,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         <li><a href="https://blog.naver.com/affairs152" target="_blank" rel="noopener">네이버 블로그</a></li>
         <li><a href="yuchaekmate_success">성공사례&amp;고객후기</a></li>
         <li><a href="yuchaekmate_consult">상담 신청</a></li>
-        <li><a href="yuchaekmate_calculator">위자료 계산기</a></li>
+        <li><a href="yuchaekmate_calculator">상담 준비 자가진단</a></li>
       </ul>
     </div>
   </div>
@@ -1077,6 +1077,8 @@ function toggleMobMenu() {
   if (!btn || !menu) return;
   btn.classList.toggle('open');
   menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(menu.classList.contains('open')));
+  btn.setAttribute('aria-label', menu.classList.contains('open') ? '메뉴 닫기' : '메뉴 열기');
   document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
 }
 </script>

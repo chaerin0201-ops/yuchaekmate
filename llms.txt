@@ -4,13 +4,13 @@
 
 유책메이트는 원고(위자료를 청구하는 배우자)와 피고(소장을 받은 상간자) 양쪽 모두를 대리하며,
 전체 위임뿐 아니라 서면만·출석만 같은 부분 서비스도 제공하는 것이 특징입니다.
-공개 판례와 입력 정보를 바탕으로 참고용 위자료 범위와 주요 쟁점을 확인하는 계산기를 제공합니다. 실제 결과는 사건별로 달라집니다.
+상담 준비 자료와 조건에 맞는 사례의 위자료 인정액 분포를 확인할 수 있습니다. 기각 사례를 포함하지 않으며 승소율을 산출하지 않습니다.
 
 ## 주요 페이지
 
 - [홈](https://www.yucheckmate.com/): 서비스 개요와 상담 신청
 - [전략 진단 리포트](https://www.yucheckmate.com/yuchaekmate_report): 소송 가능성·예상 위자료를 변호사가 분석하는 유료 리포트 (선임 시 비용 차감)
-- [위자료 계산기](https://www.yucheckmate.com/yuchaekmate_calculator): 판례 기반 무료 위자료 예측
+- [상담 준비 자가진단](https://www.yucheckmate.com/yuchaekmate_calculator): 상담 준비도 및 위자료 인정액 분포 확인
 - [자주 묻는 질문 30선](https://www.yucheckmate.com/yuchaekmate_faq): 상간소송 증거·위자료·절차·방어 Q&A
 - [성공사례](https://www.yucheckmate.com/yuchaekmate_success): 위자료 전액 인용, 청구 기각 방어 등 실제 결과
 - [전문가 소개](https://www.yucheckmate.com/yuchaekmate_expert): 김채린 대표 변호사

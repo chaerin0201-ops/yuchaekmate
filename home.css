@@ -1,0 +1,65 @@
+#hero .hero-left{padding-top:110px;padding-bottom:138px}
+#hero .hero-eyebrow{margin-bottom:20px}
+#hero .hero-quote-line{margin-bottom:12px}
+#hero .hero-title em{font-size:clamp(45px,4.6vw,70px)}
+#hero .hero-cta-note a{color:#eed9b5;text-underline-offset:5px}
+#hero .hero-cta-note{font-size:15px;margin-top:21px}
+#hero .hero-subtitle{margin-bottom:24px}
+#hero .hero-path{padding:16px 13px}
+#hero .hero-path strong{font-size:15px}
+#hero .hero-dots{bottom:98px}
+#hero .hero-scroll-cue{display:none}
+.lawyer-panel{background:#f3f0eb;padding:74px 116px 74px 44px;color:#2d2523}
+.lawyer-inner{max-width:1050px;margin:auto;display:grid;grid-template-columns:minmax(190px,28%) 1fr;align-items:center;gap:7%}
+.lawyer-inner img{width:100%;height:auto;border-bottom:4px solid #8e2237}
+.lawyer-inner h2{font:500 clamp(26px,2.6vw,38px)/1.48 'Noto Serif KR',serif;margin:18px 0}
+.lawyer-inner p{color:#554c48;font-size:17px;max-width:610px}
+.lawyer-inner a{font-size:15px;font-weight:500;color:#802239;text-decoration:none}
+.lawyer-inner a:hover{text-decoration:underline;text-underline-offset:5px}
+.lawyer-links,.service-choices{display:flex;gap:12px 26px;flex-wrap:wrap;margin-top:30px}
+.service-choices{max-width:1240px;margin:0 auto 22px;gap:10px}
+.service-choices button{cursor:pointer;font:inherit;color:#efebe6;border:1px solid #665855;background:#212020;padding:12px 18px}
+.service-choices button.active,.service-choices button:hover{background:#8e2237;color:white;border-color:#b85267}
+#serviceGrid .service-featured:not(.visible),#serviceGrid .service-card:not(.visible){display:none!important}
+.service-choices:has(button:nth-child(2).active) + #serviceGrid .service-card[data-cat=report]{grid-column:1/-1}
+#precheck .calc-mock-body{color:#342628;background:#f7f3ef}
+#precheck .calc-mock-row{border-color:#d6ccc8;gap:12px}
+#precheck .calc-mock-header{color:#fff;background:#53212e;padding:22px}
+.mobile-contact{display:none}
+@media(max-width:1120px){
+  #navbar .nav-links,#navbar .nav-cta-btn{display:none!important}
+  #navbar .mob-btn{display:flex!important}
+  #hero .hero-paths{max-width:min(720px,calc(100% - 68px))}
+}
+@media(max-width:768px){
+  #hero .hero-left{padding:95px 20px 88px!important;min-height:auto!important}
+  #hero{min-height:auto!important}
+  #hero .hero-eyebrow-text{letter-spacing:.06em}
+  #hero .hero-eyebrow-line{display:none}
+  #hero .hero-title em{font-size:clamp(24px,7vw,34px)!important}
+  #hero .hero-subtitle{text-align:center;font-size:clamp(13px,3.6vw,16px)!important;margin-bottom:18px!important}
+  #hero .hero-paths{max-width:none;margin-bottom:18px}
+  #hero .hero-cta-group{gap:16px!important}
+  #hero .hero-cta-note{font-size:14px;margin-top:13px}
+  body #scrollTop{display:none!important}
+  form.consult-bar{display:none!important}
+  .mobile-contact{display:flex;position:fixed;inset:auto 0 0;z-index:99;background:#191717;padding-bottom:env(safe-area-inset-bottom)}
+  .mobile-contact a{text-align:center;padding:16px 8px;color:white;text-decoration:none;flex:1}
+  .mobile-contact a:last-child{background:#8e2237;flex:1.7}
+  .lawyer-panel{padding:44px 23px}
+  .lawyer-inner{display:block}
+  .lawyer-inner img{width:108px;display:block;margin-bottom:16px}
+  .lawyer-inner p{font-size:15px}
+  .lawyer-links{gap:12px 18px}
+  .service-choices button{font-size:14px;padding:10px 13px}
+}
+@media(min-width:769px) and (max-height:740px){
+  #hero .hero-left{padding-top:96px!important;padding-bottom:126px!important}
+  #hero .hero-title{font-size:46px}
+  #hero .hero-title em{font-size:52px}
+}
+
+body .mob-menu.open{top:60px;padding-top:8px!important}
+@media(min-width:769px) and (max-width:1120px){
+  body .mob-menu.open{top:76px}
+}

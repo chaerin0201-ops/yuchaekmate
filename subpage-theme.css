@@ -355,5 +355,22 @@ section.section > .section-sub {
 .float-call:hover { transform: translateY(-2px); background: #2A4E3D; }
 .float-call svg { width: 25px; height: 25px; stroke: #FFF; fill: none; stroke-width: 1.6; }
 @media (max-width: 768px) {
-  .float-call { right: 14px; bottom: 172px; width: 52px; height: 52px; }
+  body nav .nav-logo { justify-content:flex-start !important; right:110px !important; }
+  body nav .mob-btn { min-height:44px; min-width:40px; align-items:center; right:10px !important; }
+  body nav .mob-btn span { background:#fff8ed !important; }
+  body a.float-call { right:58px; top:8px; bottom:auto; width:40px; height:40px; box-shadow:none; }
+  body a.float-call svg { width:20px; height:20px; }
+  body .page-hero { padding-top:90px !important; }
+}
+
+/* 펼친 메뉴에서도 상단 닫기 버튼을 그대로 사용한다. */
+body .mob-menu.open { top:56px; padding-top:8px !important; }
+@media(min-width:769px) and (max-width:1279px){
+  body nav { padding:0 28px !important; }
+  body nav .nav-links { display:none !important; }
+  body nav .nav-cta-btn { margin-left:auto; }
+  body nav .mob-btn { display:flex !important; margin-left:22px; min-height:44px; }
+  body nav .mob-btn span { background:#fff8ed !important; }
+  body .mob-menu.open { top:88px; }
+  body a.float-call { top:20px; right:200px; width:48px; height:48px; bottom:auto; }
 }

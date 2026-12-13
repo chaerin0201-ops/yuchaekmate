@@ -270,16 +270,38 @@ function renderApps(type, items) {
   }
 
   var statuses = type === 'consult'
-    ? ['신규','처리중','완료','취소']
+    ? ['신규','처리중','상담 진행','수임','완료','취소']
     : ['신규 (입금 대기)','입금 확인','작성중','전송 완료','취소'];
-  var colors = {'신규':'#721B29','신규 (입금 대기)':'#B8976A','처리중':'#2563eb','입금 확인':'#d97706','작성중':'#7c3aed','전송 완료':'#16a34a','완료':'#16a34a','취소':'#9ca3af'};
+  var colors = {'상담 진행':'#245679','수임':'#156847','신규':'#721B29','신규 (입금 대기)':'#B8976A','처리중':'#2563eb','입금 확인':'#d97706','작성중':'#7c3aed','전송 완료':'#16a34a','완료':'#16a34a','취소':'#9ca3af'};
 
   var sorted = items.slice().sort(function(a, b) {
     return (b.createdAt || '') > (a.createdAt || '') ? 1 : -1;
   });
 
   var html = '';
-  sorted.forEach(function(item) {
+  // 이미 저장되는 신청서 종류로 집계한다. 방문 식별자와 접수 정보를 연결하지 않는다.
+  if (type === 'consult') {
+    const totals = new Map();
+    for (const entry of items) {
+      const channel = ['광고 랜딩 상담','하단 빠른 상담 신청','온라인 상담 신청'].includes(entry.form_type) ? entry.form_type : '기타';
+      const stats = totals.get(channel) || {all:0, consulting:0, retained:0};
+      stats.all++;
+      if (entry.status === '상담 진행') stats.consulting++;
+      if (entry.status === '수임') stats.retained++;
+      totals.set(channel, stats);
+    }
+    html += '<section class="ac"><strong>신청 경로별 현황</strong>';
+    totals.forEach(function(stats, label) {
+      html += '<p style="margin-top:8px;font-size:13px">' + label + ' · 전체 ' + stats.all + '건 · 상담 진행 ' + stats.consulting + '건 · 수임 ' + stats.retained + '건</p>';
+    });
+    html += '</section>';
+  }
+  sorted.forEach(function(raw) {
+    const item = Object.create(null);
+    const chars = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'};
+    for (const key of Object.keys(raw)) {
+      item[key] = String(raw[key] ?? '').replace(/[&<>"']/g, c => chars[c]);
+    }
     var color = colors[item.status] || '#721B29';
     var isNew = item.status === '신규' || item.status === '신규 (입금 대기)';
     var opts = statuses.map(function(s) {
@@ -289,6 +311,7 @@ function renderApps(type, items) {
       ? [item.type, item.time, item.email].filter(Boolean).join(' | ')
       : [item.type, item.email, item.payMethod ? '결제: ' + item.payMethod : ''].filter(Boolean).join(' | ');
 
+    meta = [item._id && '접수번호 ' + item._id.slice(0,10), item.form_type, meta].filter(Boolean).join(' | ');
     html += '<div class="ac' + (isNew ? ' new' : '') + '">'
       + '<div class="ac-top">'
       + '<span class="astatus" style="background:' + color + ';color:#fff">' + (item.status||'신규') + '</span>'
@@ -362,7 +385,7 @@ function updateStatus(type, id, status) {
   if (!window.FB) return;
   window.FB.upd(type, id, {status: status})
     .then(function() { toast('상태 변경됨'); })
-    .catch(function(e) { console.error(e); });
+    .catch(function() { toast('상태를 저장하지 못했습니다. 다시 확인해 주세요.'); });
 }
 
 function deleteApp(type, id) {
@@ -531,7 +554,7 @@ window.FB = {
   del: (col, id) => deleteDoc(doc(db, col, id)),
   listen: (colName, cb) => onSnapshot(collection(db, colName), snap => {
     const items = [];
-    snap.forEach(d => items.push({_id: d.id, ...d.data()}));
+    snap.forEach(d => items.push({...d.data(), _id: d.id}));
     cb(items);
   })
 };

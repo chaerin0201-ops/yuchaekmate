@@ -512,8 +512,9 @@ window.__snap = onSnapshot;
 window.__fbReady = true;
 window.dispatchEvent(new Event('fb-ready'));
 </script>
+<link rel="stylesheet" href="decision.css">
 </head>
-<link rel="stylesheet" href="subpage-theme.css?v=10">
+<link rel="stylesheet" href="subpage-theme.css?v=11">
 
 <body>
 
@@ -569,9 +570,9 @@ window.dispatchEvent(new Event('fb-ready'));
       </div></div>
     </li>
     <li class="nav-item active"><a href="yuchaekmate_success">성공사례&amp;고객후기</a></li>
-    <li class="nav-item"><a href="yuchaekmate_calculator">위자료, 얼마 받을까?</a></li>
+    <li class="nav-item"><a href="yuchaekmate_calculator">무료 자가진단</a></li>
   </ul>
-  <a href="yuchaekmate_consult" class="nav-cta-btn">상담 신청</a>
+  <a href="yuchaekmate_apply_consult" class="nav-cta-btn">상담 신청</a>
   <button class="mob-btn" id="mob-btn" onclick="toggleMobMenu()" aria-label="메뉴 열기">
     <span></span><span></span><span></span>
   </button>
@@ -613,9 +614,9 @@ window.dispatchEvent(new Event('fb-ready'));
     <a href="yuchaekmate_success" class="mob-menu-link">성공사례 &amp; 고객후기</a>
   </div>
   <div class="mob-menu-section">
-    <a href="yuchaekmate_calculator" class="mob-menu-link">위자료, 얼마 받을까?</a>
+    <a href="yuchaekmate_calculator" class="mob-menu-link">무료 자가진단</a>
   </div>
-  <a href="yuchaekmate_consult" class="mob-menu-cta">온라인 상담 신청</a>
+  <a href="yuchaekmate_apply_consult" class="mob-menu-cta">온라인 상담 신청</a>
 </div>
 
 <!-- HERO -->
@@ -635,7 +636,11 @@ window.dispatchEvent(new Event('fb-ready'));
 
   <!-- SUCCESS TAB -->
   <div class="tab-section active" id="tab-success">
-    <!-- Stats -->
+    <div class="case-tools">
+      <input type="search" id="case-search" placeholder="쟁점 또는 태그 검색" aria-label="사례 검색">
+      <button aria-pressed="true">전체</button><button aria-pressed="false">원고</button><button aria-pressed="false">피고</button><button aria-pressed="false">합의</button>
+    </div>
+    <p id="case-count" aria-live="polite" style="margin-bottom:20px;color:#bdb6b1"></p>
     <div class="cards-grid" id="success-grid"></div>
   </div>
 
@@ -652,7 +657,7 @@ window.dispatchEvent(new Event('fb-ready'));
     <h2>내 사건도 이런 결과를<br>만들 수 있을까요?</h2>
     <p>사건 구조와 증거를 먼저 진단해드립니다.<br>결과를 만드는 전략을 함께 설계하십시오.</p>
   </div>
-  <a href="yuchaekmate_consult" class="cta-btn">상담 신청하기</a>
+  <a href="yuchaekmate_apply_consult" class="cta-btn">상담 신청하기</a>
 </div>
 
 <!-- FOOTER -->
@@ -690,7 +695,7 @@ window.dispatchEvent(new Event('fb-ready'));
         <li><a href="https://blog.naver.com/affairs152" target="_blank" rel="noopener">네이버 블로그</a></li>
         <li><a href="yuchaekmate_success">성공사례&amp;고객후기</a></li>
         <li><a href="yuchaekmate_consult">상담 신청</a></li>
-        <li><a href="yuchaekmate_calculator">위자료 계산기</a></li>
+        <li><a href="yuchaekmate_calculator">상담 준비 자가진단</a></li>
       </ul>
     </div>
   </div>
@@ -707,156 +712,52 @@ window.dispatchEvent(new Event('fb-ready'));
 
 
 <script>
-// ── Google Sheets 연동 ──────────────────────────────────
-const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxrObKHU7afOXiNR9gN3rgD1_Ipd-jvzZmlRXtnw2TXCXX9WkS81okdfDHy0JakU8ZkBg/exec'; // 배포 후 URL 교체
-
-function loadFromSheets(type, onData) {
-  if (SHEETS_URL === 'https://script.google.com/macros/s/AKfycbxrObKHU7afOXiNR9gN3rgD1_Ipd-jvzZmlRXtnw2TXCXX9WkS81okdfDHy0JakU8ZkBg/exec') return; // URL 미설정시 스킵
-  const cb = 'cb_' + type + '_' + Date.now();
-  const script = document.createElement('script');
-  script.src = SHEETS_URL + '?type=' + type + '&callback=' + cb;
-  window[cb] = function(res) {
-    try { document.body.removeChild(script); } catch(e){}
-    delete window[cb];
-    if (res && res.data && res.data.length > 0) onData(res.data);
-  };
-  script.onerror = function() { try { document.body.removeChild(script); } catch(e){} };
-  document.body.appendChild(script);
+const posts = {success:[],review:[]};
+const listState = {success:'loading', review:'loading'};
+function showState(type) {
+  if (listState[type] === 'ready') return false;
+  const node = document.getElementById(type==='success'?'case-count':'review-grid');
+  node.textContent = listState[type]==='error' ? '목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.' : '목록을 불러오고 있습니다.';
+  if (type==='success') document.getElementById('success-grid').replaceChildren();
+  return true;
 }
-
-function sheetsSuccessToPost(row) {
-  return {
-    id: Date.now(), featured: row['대표여부'] === '대표',
-    badge: row['배지'] || '', result: row['결과숫자'] || '',
-    unit: row['결과단위'] || '만원', title: row['제목'] || '',
-    desc: row['설명'] || '',
-    tags: row['태그'] ? row['태그'].split(',').map(t => t.trim()) : [],
-    url: row['링크URL'] || '#', type: 'success'
-  };
+function showError(type) {
+  listState[type]='error';
+  showState(type);
 }
-function sheetsReviewToPost(row) {
-  return {
-    id: Date.now(), stars: parseInt(row['별점']) || 5,
-    quote: row['인용문'] || '', body: row['본문'] || '',
-    author: row['작성자'] || '', type: row['사건유형'] || '',
-    url: row['링크URL'] || '#'
-  };
-}
-
-// ── DATA STORE ────────────────────────────────────────────────────
-const STORAGE_KEY = 'ycm_posts';
-
-function loadPosts() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : getDefaultPosts();
-  } catch(e) { return getDefaultPosts(); }
-}
-
-function savePosts(posts) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-}
-
-function getDefaultPosts() {
-  return {
-    success: [
-      {
-        id: 1, featured: true,
-        badge: '위자료 전액 인용',
-        result: '5,000', unit: '만원 인용',
-        title: '혼인 15년, 장기간 부정행위 — 청구액 전액 인용',
-        desc: '배우자와 15년 이상 교제 관계를 유지한 상간자에 대해 청구한 위자료 전액이 인용되었습니다. 카카오톡 대화, 숙박업소 CCTV, 신용카드 내역을 체계적으로 정리하여 법원의 전액 인용을 이끌어냈습니다.',
-        tags: ['혼인 15년', '자녀 2명', '장기 부정행위', '직접증거'],
-        url: '#',
-        type: 'success'
-      },
-      {
-        id: 2, featured: false,
-        badge: '일부승소',
-        result: '3,000', unit: '만원 인용',
-        title: '증거 부족 상황에서 사실조회를 통한 입증 성공',
-        desc: '초기 증거가 카카오톡 일부에 불과했으나, 사실조회신청을 통해 숙박업소 출입 기록을 확보하고 성공적으로 부정행위를 입증했습니다.',
-        tags: ['혼인 8년', '사실조회 활용', '간접증거 → 직접증거'],
-        url: '#',
-        type: 'success'
-      },
-      {
-        id: 3, featured: false,
-        badge: '합의 종결',
-        result: '4,500', unit: '만원 합의',
-        title: '소송 제기 2개월 만에 유리한 조건으로 합의 종결',
-        desc: '소장 제출과 동시에 내용증명으로 압박 구조를 형성하여, 재판 진행 없이 소송 제기 2개월 만에 의뢰인이 원하는 금액과 비밀유지 조항을 포함한 합의로 종결했습니다.',
-        tags: ['조기 합의', '비밀유지 조항', '내용증명 병행'],
-        url: '#',
-        type: 'success'
-      },
-      {
-        id: 4, featured: false,
-        badge: '기각 방어',
-        result: '기각',
-        unit: '방어 성공',
-        title: '혼인파탄 선행 주장으로 청구 기각 방어 성공',
-        desc: '피고로 소장을 받았으나, 부정행위 이전 이미 혼인관계가 실질적으로 파탄되었음을 입증하여 법원에서 기각 판결을 받았습니다.',
-        tags: ['피고 방어', '파탄 선행 주장', '기각'],
-        url: '#',
-        type: 'success'
-      },
-      {
-        id: 5, featured: false,
-        badge: '일부승소',
-        result: '2,500', unit: '만원 인용',
-        title: '자백 녹취 활용 — 배우자 태도 불리에도 승소',
-        desc: '배우자가 법정에서 불리한 진술을 했음에도 불구하고, 상간자의 자백이 담긴 녹취를 핵심 증거로 활용하여 위자료 인용에 성공했습니다.',
-        tags: ['자백 녹취', '혼인 10년', '자녀 1명'],
-        url: '#',
-        type: 'success'
-      },
-      {
-        id: 6, featured: false,
-        badge: '감액 방어',
-        result: '70%',
-        unit: '감액 성공',
-        title: '5,000만원 청구에서 1,500만원으로 감액 방어',
-        desc: '과도한 청구금액에 대해 혼인 파탄 선행, 기혼 인식 불확실 등 감액 논리를 체계적으로 구성하여 청구액의 70% 감액 판결을 이끌어냈습니다.',
-        tags: ['피고 방어', '감액 성공', '파탄 논리'],
-        url: '#',
-        type: 'success'
-      }
-    ]
-  };
-}
-
-// ── RENDER FUNCTIONS ─────────────────────────────────────────────
 let currentTab = 'success';
-let posts = loadPosts();
-// 후기는 Firestore 등록분만 보여준다 (예시 데이터 없음 — 옛 localStorage 잔재도 무시).
-posts.review = [];
-
-// Firebase에서 실시간 콘텐츠 로드
+let filter = '전체';
 function initFromFirebase() {
-  if (!window.__snap) return;
-  // 등록분이 있으면 그걸, 하나도 없으면 예시 데이터를 보여준다.
-  // 예전에는 0건일 때 아예 다시 그리지 않아서, 마지막 1건을 지워도 화면에는
-  // 지운 항목이 그대로 남아 있었다 (새로고침해야 사라짐).
-  window.__snap(window.__col(window.__db, 'success'), function(snap) {
-    var items = [];
-    snap.forEach(function(d){ items.push({...d.data(), _id: d.id}); });
-    posts.success = items.length > 0 ? items : getDefaultPosts().success;
-    renderSuccess();
-  });
-  window.__snap(window.__col(window.__db, 'review'), function(snap) {
-    var items = [];
-    snap.forEach(function(d){ items.push({...d.data(), _id: d.id}); });
-    posts.review = items;
-    renderReviews();
-  });
+  for (const type of ['success','review']) {
+    window.__snap(window.__col(window.__db, type), snap => {
+      const items = [];
+      snap.forEach(doc => items.push(doc.data()));
+      listState[type] = "ready";
+      posts[type] = items.sort((a,b) => Number(!!b.featured)-Number(!!a.featured));
+      type==='success' ? renderSuccess() : renderReviews();
+    }, () => showError(type));
+  }
 }
-if (window.__fbReady) { initFromFirebase(); }
-else { window.addEventListener('fb-ready', initFromFirebase, {once:true}); }
-document.addEventListener('DOMContentLoaded', function(){
-  if (window.__fbReady) { initFromFirebase(); }
-  else { window.addEventListener('fb-ready', initFromFirebase, {once:true}); }
+document.getElementById('case-search').oninput = renderSuccess;
+document.querySelectorAll('.case-tools button').forEach(button => {
+  button.onclick = () => {
+    filter = button.textContent;
+    for (const b of button.parentElement.querySelectorAll('button')) b.setAttribute('aria-pressed', b===button);
+    renderSuccess();
+  };
 });
+function escapeText(value) {
+  const node = document.createElement('span');
+  node.textContent = value ?? '';
+  return node.innerHTML.replaceAll('"','&quot;');
+}
+function cardLink(value) {
+  try {
+    const u = new URL(value);
+    if (u.protocol === 'https:' || u.protocol === 'http:') return 'href="'+escapeText(u.href)+'" target="_blank" rel="noopener"';
+  } catch {}
+  return '';
+}
 
 function switchTab(tab) {
   currentTab = tab;
@@ -864,8 +765,7 @@ function switchTab(tab) {
   document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tab));
 }
 
-// 관리자 폼은 태그를 "a, b" 문자열로 저장하고, 기본 예시 데이터는 배열로
-// 들고 있다. 둘 다 받아 배열로 돌려준다.
+// 태그는 문자열과 배열을 모두 지원한다.
 function tagList(t) {
   if (Array.isArray(t)) return t;
   if (typeof t === 'string') return t.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
@@ -875,19 +775,29 @@ function tagList(t) {
 const COVER_SVG = '<svg class="cover-scale" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="47" y="14" width="6" height="66" rx="2"/><rect x="12" y="22" width="76" height="6" rx="3"/><path d="M50 20 l10 8 h-20 z"/><path d="M20 28 L8 52 h24 z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 52 h32 a16 16 0 0 1 -32 0 z"/><path d="M80 28 L68 52 h24 z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M64 52 h32 a16 16 0 0 1 -32 0 z"/><rect x="36" y="78" width="28" height="9" rx="3"/><rect x="30" y="86" width="40" height="9" rx="3"/></svg>';
 
 function renderSuccess() {
+  if (showState('success')) return;
   const grid = document.getElementById('success-grid');
-  grid.innerHTML = posts.success.map(p => `
-    <a href="${p.url || '#'}" target="${p.url && p.url !== '#' ? '_blank' : '_self'}" class="success-card ${p.featured ? 'featured' : ''}">
-      <div class="sc-cover">${COVER_SVG}<div class="cover-title">${p.title}</div></div>
-      <div class="card-badge">${p.badge}</div>
+  const term = document.getElementById('case-search').value.toLowerCase().replace(/\s/g,'');
+  const items = posts.success.filter(p => {
+    const text = [p.title,p.badge,p.desc,p.unit,...tagList(p.tags)].join(' ').toLowerCase();
+    const hit = filter==='전체' || (filter==='합의' ? /합의|협상/.test(text) :
+      filter==='피고' ? /피고|방어|감액/.test(text) : /원고|청구 인용/.test(text));
+    return hit && text.replace(/\s/g,'').includes(term);
+  });
+  document.getElementById('case-count').textContent = posts.success.length ?
+    (items.length ? '검색 결과 '+items.length+'건' : '조건에 맞는 사례가 없습니다. 다른 검색어로 확인해 주세요.') : '현재 표시할 사례가 없습니다.';
+  grid.innerHTML = items.map(p => `
+    <a ${cardLink(p.url)} class="success-card ${p.featured ? 'featured' : ''}">
+      <div class="sc-cover">${COVER_SVG}<div class="cover-title">${escapeText(p.title)}</div></div>
+      <div class="card-badge">${escapeText(p.badge)}</div>
       <div class="card-result">
-        <span class="card-result-num">${p.result}</span>
-        <span class="card-result-unit">${p.unit}</span>
+        <span class="card-result-num">${escapeText(p.result)}</span>
+        <span class="card-result-unit">${escapeText(p.unit)}</span>
       </div>
-      <div class="card-title">${p.title}</div>
-      <div class="card-desc">${p.desc}</div>
-      <div class="card-tags">${tagList(p.tags).map(t => `<span class="card-tag">${t}</span>`).join('')}</div>
-      <div class="card-arrow">자세히 보기 →</div>
+      <div class="card-title">${escapeText(p.title)}</div>
+      <div class="card-desc">${escapeText(p.desc)}</div>
+      <div class="card-tags">${tagList(p.tags).map(t => `<span class="card-tag">${escapeText(t)}</span>`).join('')}</div>
+      ${cardLink(p.url) ? '<div class="card-arrow">자세히 보기 →</div>' : ''}
     </a>
   `).join('');
 }
@@ -895,6 +805,7 @@ function renderSuccess() {
 // 성공사례와 같은 카드로 그리되, 클릭하면 블로그 후기 글로 간다.
 // 후기는 예시 데이터 없이 관리자 등록분만 보여준다.
 function renderReviews() {
+  if (showState('review')) return;
   const grid = document.getElementById('review-grid');
   const items = posts.review || [];
   if (!items.length) {
@@ -902,12 +813,12 @@ function renderReviews() {
     return;
   }
   grid.innerHTML = items.map(r => `
-    <a href="${r.url || '#'}" target="${r.url && r.url !== '#' ? '_blank' : '_self'}" class="success-card">
-      <div class="sc-cover">${COVER_SVG}<div class="cover-title">${r.quote || ''}</div></div>
-      <div class="card-badge">${r.type || '감사후기'}</div>
-      <div class="card-title">${r.quote || ''}</div>
-      <div class="card-desc">${r.body || ''}</div>
-      <div class="card-arrow">후기 전문 보기 →</div>
+    <a ${cardLink(r.url)} class="success-card">
+      <div class="sc-cover">${COVER_SVG}<div class="cover-title">${escapeText(r.quote || '')}</div></div>
+      <div class="card-badge">${escapeText(r.type || '감사후기')}</div>
+      <div class="card-title">${escapeText(r.quote || '')}</div>
+      <div class="card-desc">${escapeText(r.body || '')}</div>
+      ${cardLink(r.url) ? '<div class="card-arrow">후기 전문 보기 →</div>' : ''}
     </a>
   `).join('');
 }
@@ -915,7 +826,12 @@ function renderReviews() {
 function init() {
   renderSuccess();
   renderReviews();
-  switchTab('success');
+  setTimeout(() => {
+    for (const type of Object.keys(listState)) if (listState[type]==='loading') showError(type);
+  }, 10000);
+  switchTab(location.hash==='#review'?'review':'success');
+  if (window.__fbReady) initFromFirebase();
+  else window.addEventListener('fb-ready', initFromFirebase, {once:true});
 }
 
 window.addEventListener('DOMContentLoaded', init);
@@ -926,6 +842,8 @@ function toggleMobMenu() {
   if (!btn || !menu) return;
   btn.classList.toggle('open');
   menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(menu.classList.contains('open')));
+  btn.setAttribute('aria-label', menu.classList.contains('open') ? '메뉴 닫기' : '메뉴 열기');
   document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
 }
 
