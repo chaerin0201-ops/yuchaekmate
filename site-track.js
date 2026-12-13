@@ -13,14 +13,30 @@
   function source() {
     var host = '';
     try { host = new URL(document.referrer).hostname; } catch (e) {}
-    if (/(^|\.)yucheckmate\.com$/.test(host)) return '내부 이동';
-    if (/Instagram|FBAN|FBAV/.test(ua) || /[?&]fbclid=/.test(location.search) || /(instagram|facebook)\.com$/.test(host)) return '인스타·페이스북';
-    if (/blog\.naver\.com$/.test(host)) return '네이버 블로그';
-    if (/naver\.com$/.test(host)) return '네이버';
-    if (/(^|\.)google\./.test(host)) return '구글';
-    if (/daum\.net$/.test(host)) return '다음';
-    if (/lawtalk\.co\.kr$/.test(host)) return '로톡';
-    if (/kakao\.com$/.test(host)) return '카카오';
+    const is = domain => host === domain || host.endsWith('.' + domain);
+    if (is('yucheckmate.com')) return '내부 이동';
+    // 매체명만 기록한다. URL, 검색어, 임의 캠페인 값은 보내지 않는다.
+    const tags = new Map([
+      ['naver_blog','네이버 블로그'], ['naver_place','네이버 플레이스'],
+      ['naver_cafe','네이버 카페'], ['google_business','구글 비즈니스'],
+      ['lawtalk','로톡'], ['kakao','카카오'], ['youtube','유튜브'],
+      ['instagram','인스타·페이스북'], ['threads','스레드']
+    ]);
+    const tag = new URLSearchParams(location.search).get('utm_source');
+    if (tags.has(tag)) return tags.get(tag);
+    if (/Instagram|FBAN|FBAV/.test(ua) || /[?&]fbclid=/.test(location.search) || is('instagram.com') || is('facebook.com')) return '인스타·페이스북';
+    if (is('blog.naver.com')) return '네이버 블로그';
+    if (is('cafe.naver.com')) return '네이버 카페';
+    if (is('place.naver.com') || is('map.naver.com')) return '네이버 플레이스';
+    if (is('naver.com') || is('naver.me')) return '네이버';
+    if (/^(?:www\.)?google\.(?:[a-z]{2,3}|(?:co|com)\.[a-z]{2})$/.test(host) || is('com.google.android.googlequicksearchbox')) return '구글';
+    if (is('bing.com')) return '빙';
+    if (is('daum.net')) return '다음';
+    if (is('lawtalk.co.kr')) return '로톡';
+    if (is('kakao.com')) return '카카오';
+    if (is('youtube.com') || is('youtu.be')) return '유튜브';
+    if (is('threads.net') || is('threads.com')) return '스레드';
+    if (is('chatgpt.com') || is('perplexity.ai') || is('claude.ai')) return 'AI 검색';
     return host ? '기타 유입' : '직접 접속';
   }
 

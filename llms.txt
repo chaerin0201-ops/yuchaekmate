@@ -16,7 +16,14 @@
 - [전문가 소개](https://www.yucheckmate.com/yuchaekmate_expert): 김채린 대표 변호사
 - [상담 신청](https://www.yucheckmate.com/yuchaekmate_consult)
 
+- [상간소송 변호사 비용 계산기](https://www.yucheckmate.com/yuchaekmate_pricing): 업무별 공개 요금과 별도 보수
+
 ## 상간소송 칼럼
+
+- [주제별 글 목록](https://www.yucheckmate.com/yuchaekmate_column) · [RSS](https://www.yucheckmate.com/rss.xml)
+- [상간소송 합의서 점검](https://www.yucheckmate.com/column-settlement-checklist)
+- [상간자 내용증명을 받았을 때](https://www.yucheckmate.com/column-notice-response)
+- [서면 작성과 재판 출석 비용 비교](https://www.yucheckmate.com/column-lawyer-fee-comparison)
 
 - [상간소송 증거, 카카오톡만으로 충분할까](https://www.yucheckmate.com/column-kakao-evidence): 카카오톡 증거력, 보강자료, 원본 보존
 - [상간소송 피고가 소장을 받았다면 먼저 해야 할 일](https://www.yucheckmate.com/column-defendant-first-steps): 송달일, 답변서 기한, 피고 방어 준비
