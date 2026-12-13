@@ -4,185 +4,171 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>유책메이트 | 상간소송 전략 상담</title>
+<title>유책메이트 | 상간소송, 김채린 변호사가 직접 합니다</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --night: #131011;
+  --night-2: #1C1819;
+  --gold: #C8A15E;
+  --gold-deep: #9E7C54;
+  --ivory: #F7F1EA;
+  --card: #FFFFFF;
+  --ink: #241E1B;
+  --muted: #6E5E54;
+  --line: #EBE1D6;
+  --wine: #6E1A2A;
+}
 body {
   font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-  background: #F4E3DC;
-  color: #2A2522;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.7;
   word-break: keep-all;
-  padding-bottom: 92px; /* 하단 고정 버튼 자리 */
+  padding-bottom: 96px;
 }
+.serif { font-family: 'Noto Serif KR', serif; }
 .wrap { max-width: 520px; margin: 0 auto; padding: 0 22px; }
+a { color: inherit; }
 
-.topbar { text-align: center; padding: 22px 0 6px; }
-.topbar .brand { font-family: 'Noto Serif KR', serif; font-size: 21px; font-weight: 600; letter-spacing: 0.28em; }
-.topbar .brand-sub { font-size: 10px; letter-spacing: 0.22em; color: #9E7C54; margin-top: 5px; }
+/* ── HERO (광고와 같은 다크+골드) ── */
+.hero { background: var(--night); color: #F4EFEA; text-align: center; padding: 34px 0 44px; }
+.brand { font-family: 'Noto Serif KR', serif; font-size: 15px; letter-spacing: 0.5em; color: var(--gold); padding-left: 0.5em; }
+.eyebrow { margin-top: 26px; font-size: 16px; font-weight: 500; color: #CFC6BC; letter-spacing: 0.02em; }
+.hero h1 { font-family: 'Noto Serif KR', serif; font-size: 39px; font-weight: 700; line-height: 1.42; letter-spacing: -0.02em; margin-top: 8px; }
+.hero h1 .gold { color: var(--gold); }
+.portrait { width: 236px; margin: 28px auto 0; border-radius: 20px; overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+.portrait img { display: block; width: 100%; height: auto; }
+.who { margin-top: 18px; font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 700; }
+.who-cred { margin-top: 4px; font-size: 15px; color: #B2A89E; }
+.hero-sub { margin-top: 20px; font-size: 18px; line-height: 1.75; color: #F4EFEA; }
+.hero-sub b { color: var(--gold); font-weight: 700; }
+.cta {
+  display: block; width: 100%; margin-top: 28px; padding: 20px 0; border: none; border-radius: 14px;
+  background: var(--gold); color: #1E1916; font-family: inherit; font-size: 19px; font-weight: 700;
+  text-align: center; text-decoration: none; letter-spacing: 0.01em; cursor: pointer;
+  box-shadow: 0 10px 26px rgba(200,161,94,0.28);
+}
+.cta-note { margin-top: 12px; font-size: clamp(12.8px, 3.6vw, 14px); color: #B2A89E; }
 
-.hero { text-align: center; padding: 26px 0 8px; }
-.hero-quote { font-size: 14px; font-weight: 500; color: #7A5442; letter-spacing: 0.02em; margin-bottom: 14px; }
-.hero h1 {
-  font-family: 'Noto Serif KR', serif;
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
-}
-.hero h1 .gold { color: #9E7C54; }
-.hero-sub { margin-top: 14px; font-size: 15px; font-weight: 400; color: #5E4B41; line-height: 1.8; }
-.hero-img { display: block; width: 210px; margin: 10px auto 0; }
+/* ── 섹션 공통 ── */
+.sec { padding: 52px 0 0; }
+.sec h2 { font-family: 'Noto Serif KR', serif; font-size: 27px; font-weight: 700; line-height: 1.45; text-align: center; letter-spacing: -0.01em; }
+.sec h2 .accent { color: var(--wine); }
+.sec-lead { margin-top: 10px; text-align: center; font-size: 16px; color: var(--muted); }
 
-.trust { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 18px 0 26px; }
-.trust span {
-  font-size: 12px; font-weight: 500; color: #6E1A2A;
-  background: rgba(255,255,255,0.65); border: 1px solid rgba(110,26,42,0.18);
-  padding: 7px 13px; border-radius: 999px;
+/* ── 이런 상황 ── */
+.checks { margin-top: 24px; background: var(--card); border-radius: 18px; padding: 8px 22px; box-shadow: 0 10px 30px rgba(60,30,25,0.07); }
+.checks li { text-wrap: balance; list-style: none; position: relative; padding: 17px 0 17px 38px; font-size: 17px; font-weight: 500; line-height: 1.6; border-bottom: 1px solid var(--line); }
+.checks li:last-child { border-bottom: none; }
+.checks li::before {
+  content: '✓'; position: absolute; left: 0; top: 17px; width: 25px; height: 25px; border-radius: 50%;
+  background: var(--night); color: var(--gold); font-size: 14px; font-weight: 700; line-height: 25px; text-align: center;
 }
+.urgent { margin-top: 16px; background: var(--night); color: #F4EFEA; border-radius: 16px; padding: 22px 18px; }
+.urgent strong { display: block; font-family: 'Noto Serif KR', serif; font-size: 20px; color: var(--gold); line-height: 1.5; }
+.urgent p { margin-top: 8px; font-size: clamp(13.5px, 3.85vw, 16px); letter-spacing: -0.02em; line-height: 1.75; color: #D9D1C7; }
 
-.promo-strip {
-  background: #8E2237; color: #FBEFE9;
-  border-radius: 14px; padding: 15px 16px;
-  text-align: center; font-size: 14.5px; line-height: 1.6;
-  margin-bottom: 14px;
-}
-.promo-strip b { color: #FFD9A8; }
+/* ── 다른 점 ── */
+.points { margin-top: 24px; }
+.point { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; background: var(--card); border-radius: 18px; padding: 22px 20px; margin-bottom: 10px; box-shadow: 0 10px 30px rgba(60,30,25,0.06); }
+.point > div:last-child { display: contents; }
+.point-num { font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700; color: var(--gold-deep); line-height: 1.3; }
+.point h3 { font-size: 19px; font-weight: 700; line-height: 1.45; }
+.point p { grid-column: 1 / -1; margin-top: 8px; font-size: clamp(13.5px, 3.85vw, 16px); letter-spacing: -0.02em; line-height: 1.7; color: var(--muted); }
 
-.price-card {
-  background: #FFFFFF; border-radius: 18px; padding: 24px 22px 18px;
-  box-shadow: 0 16px 40px rgba(60,30,25,0.10); margin-bottom: 14px;
-}
-.price-card h2 { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; text-align: center; }
-.price-card .price-sub { text-align: center; font-size: 12px; color: #8A7466; margin: 6px 0 14px; }
-.price-table { border-top: 1.5px solid #EDE0D6; }
-.price-row-item {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  padding: 13px 4px; border-bottom: 1px solid #F2E8DF;
-}
-.price-row-item .p-name { font-size: 14px; font-weight: 500; color: #4A3A32; }
-.price-row-item .p-name span { display: block; font-size: 11px; font-weight: 400; color: #A08D80; margin-top: 3px; }
-.price-row-item .p-val { font-size: 15px; font-weight: 700; color: #6E1A2A; text-align: right; white-space: nowrap; }
-.price-row-item .p-val small { font-size: 11px; font-weight: 400; color: #8A7466; }
-.price-row-item.hl { background: #FBF3EE; margin: 0 -8px; padding: 13px 12px; border-radius: 10px; border-bottom: none; }
-.price-all {
-  display: block; text-align: center; margin-top: 12px; font-size: 13px; font-weight: 700;
-  color: #9E7C54; text-decoration: none;
-}
-.price-tiny { text-align: center; font-size: 10.5px; color: #B5A296; margin-top: 8px; line-height: 1.6; }
+/* ── 결과·후기 ── */
+.results { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.result { background: var(--night); border-radius: 16px; padding: 20px 6px 18px; text-align: center; }
+.result-num { font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 700; color: var(--gold); line-height: 1.3; white-space: nowrap; }
+.result-label { margin-top: 6px; font-size: 13.5px; color: #CFC6BC; line-height: 1.5; }
+.fine { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }
+.review { background: var(--card); border-radius: 18px; padding: 22px 22px 18px; margin-top: 10px; box-shadow: 0 10px 30px rgba(60,30,25,0.06); }
+.review-q { font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 600; line-height: 1.65; }
+.review-q::before { content: '“'; color: var(--gold); }
+.review-q::after { content: '”'; color: var(--gold); }
+.review-meta { display: flex; justify-content: space-between; margin-top: 10px; font-size: 14px; color: var(--muted); }
 
-.lawyer-card {
-  display: flex; align-items: center; gap: 16px;
-  background: #FFFFFF; border-radius: 18px; padding: 20px 22px;
-  box-shadow: 0 16px 40px rgba(60,30,25,0.10); margin-bottom: 14px;
-}
-.lawyer-photo {
-  width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: top;
-  flex-shrink: 0; border: 2.5px solid #EAD9CE;
-}
-.lawyer-info .l-name { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; }
-.lawyer-info .l-name span { font-size: 14px; font-weight: 500; color: #8A7466; margin-left: 4px; }
-.lawyer-info .l-desc { font-size: 12.5px; color: #7A6558; line-height: 1.7; margin-top: 6px; }
-.lawyer-info .l-desc b { color: #6E1A2A; font-weight: 700; }
+/* ── 비용 ── */
+.price { margin-top: 24px; background: var(--card); border-radius: 18px; padding: 6px 22px 20px; box-shadow: 0 10px 30px rgba(60,30,25,0.06); }
+.price-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+.price-row .nm { font-size: 17px; font-weight: 500; }
+.price-row .vl { font-size: 18px; font-weight: 700; color: var(--wine); white-space: nowrap; }
+.price-row .vl small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.price-row.hl { display: block; border-bottom: none; background: var(--ivory); margin: 12px -10px 0; padding: 16px 14px; border-radius: 12px; }
+.price-row.hl .vl { display: block; margin-top: 4px; }
+.price-more { display: block; margin-top: 16px; text-align: center; font-size: 15px; font-weight: 700; color: var(--gold-deep); text-decoration: none; }
+.price .fine { margin-top: 8px; }
 
-.form-card {
-  background: #FFFFFF; border-radius: 18px; padding: 30px 24px 26px;
-  box-shadow: 0 16px 40px rgba(60,30,25,0.14);
+/* ── 신청 폼 ── */
+.form-sec { padding-top: 52px; }
+.form-card { background: var(--card); border-radius: 22px; padding: 32px 22px 26px; box-shadow: 0 18px 44px rgba(60,30,25,0.12); border-top: 4px solid var(--gold); }
+.form-card h2 { font-family: 'Noto Serif KR', serif; font-size: 27px; font-weight: 700; line-height: 1.45; text-align: center; }
+.form-lead { margin-top: 8px; text-align: center; font-size: 16px; color: var(--muted); }
+.gets { margin: 22px 0 24px; background: var(--ivory); border-radius: 14px; padding: 16px 18px; }
+.gets li { list-style: none; position: relative; padding: 5px 0 5px 28px; font-size: 16px; font-weight: 500; }
+.gets li::before { content: '✓'; position: absolute; left: 2px; color: var(--gold-deep); font-weight: 700; }
+.field { margin-bottom: 20px; }
+.field > label, .field-label { display: block; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.field .opt { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.field input[type=tel] {
+  width: 100%; padding: 18px 16px; font-size: 20px; font-weight: 500; letter-spacing: 0.03em; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 12px; background: #FDFAF6; outline: none; font-family: inherit;
 }
-.form-card h2 { font-family: 'Noto Serif KR', serif; font-size: 21px; font-weight: 700; text-align: center; }
-.form-card .form-note { text-align: center; font-size: 12.5px; color: #8A7466; margin: 8px 0 20px; line-height: 1.7; }
-.field { margin-bottom: 12px; }
-.field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #4A3A32; }
-.field input[type=text], .field input[type=tel], .field select {
-  width: 100%; padding: 15px 14px; font-size: 16px; color: #2A2522;
-  border: 1.5px solid #E3D5CC; border-radius: 10px; background: #FBF8F5;
-  outline: none; font-family: inherit; appearance: none; -webkit-appearance: none;
+.field input[type=tel]:focus { border-color: var(--gold); background: #fff; }
+.field-hint { margin-top: 8px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 11px 15px; border: 1.5px solid var(--line); border-radius: 999px; background: #FDFAF6;
+  font-family: inherit; font-size: 15px; font-weight: 500; color: var(--ink); cursor: pointer;
 }
-.field input:focus, .field select:focus { border-color: #8E2237; background: #fff; }
-.field .lock { font-size: 11px; font-weight: 500; color: #6E1A2A; margin-left: 6px; }
-.field-hint { font-size: 11.5px; color: #A08D80; margin-top: 6px; line-height: 1.6; }
-.field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A7466' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
-.radio-row { display: flex; gap: 8px; }
-.radio-row label {
-  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-  border: 1.5px solid #E3D5CC; border-radius: 10px; padding: 13px 0;
-  font-size: 14px; font-weight: 500; background: #FBF8F5; cursor: pointer; margin-bottom: 0;
+.chip.on { background: var(--night); border-color: var(--night); color: var(--gold); }
+.seg { display: flex; gap: 8px; }
+.seg label {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 0;
+  border: 1.5px solid var(--line); border-radius: 12px; background: #FDFAF6; font-size: 16px; font-weight: 500; cursor: pointer;
 }
-.radio-row input { accent-color: #8E2237; }
-.agree { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #6E5B50; margin: 14px 0 16px; }
-.agree input { width: 17px; height: 17px; accent-color: #8E2237; }
-.submit-btn {
-  width: 100%; border: none; cursor: pointer;
-  background: #8E2237; color: #fff; border-radius: 12px;
-  padding: 19px 0; font-size: 18px; font-weight: 700; font-family: inherit;
-  letter-spacing: 0.04em; transition: background 0.2s;
+.seg input { accent-color: var(--wine); width: 18px; height: 18px; }
+.agree { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; font-size: 15px; }
+.agree input { width: 22px; height: 22px; accent-color: var(--wine); flex-shrink: 0; }
+.agree a { color: var(--muted); font-size: 13.5px; }
+.submit {
+  width: 100%; padding: 21px 0; border: none; border-radius: 14px; cursor: pointer;
+  background: var(--night); color: var(--gold); font-family: inherit; font-size: 20px; font-weight: 700; letter-spacing: 0.02em;
 }
-.submit-btn:disabled { background: #B98A93; }
-.privacy-tiny { text-align: center; font-size: 11px; color: #A08D80; margin-top: 12px; line-height: 1.7; }
-
-.results { padding: 34px 0 6px; }
-.results h3, .steps h3 { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; text-align: center; margin-bottom: 16px; }
-.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.result-card { background: rgba(255,255,255,0.7); border-radius: 14px; padding: 16px 8px; text-align: center; }
-.result-num { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; color: #6E1A2A; }
-.result-label { font-size: 11.5px; color: #7A6558; margin-top: 5px; line-height: 1.5; }
-.result-foot { text-align: center; font-size: 11px; color: #A08D80; margin-top: 10px; }
-
-.price-link { padding: 26px 0 4px; text-align: center; }
-.price-btn {
-  display: block; text-align: center; text-decoration: none;
-  background: #9E7C54; color: #fff; border-radius: 12px;
-  padding: 19px 0; font-size: 17px; font-weight: 700; letter-spacing: 0.02em;
-  box-shadow: 0 10px 24px rgba(120,90,50,0.25);
+.submit:disabled { opacity: 0.6; }
+.no-obligation { margin-top: 14px; text-align: center; font-size: 15.5px; font-weight: 700; color: var(--wine); }
+.flow { margin-top: 6px; text-align: center; font-size: 14px; color: var(--muted); }
+.kakao-alt {
+  display: block; margin-top: 18px; padding: 16px 0; border-radius: 12px; background: #FEE500; color: #3C1E1E;
+  text-align: center; text-decoration: none; font-size: 16px; font-weight: 700;
 }
-.price-note { margin-top: 10px; font-size: 12.5px; color: #7A6558; }
+.privacy-tiny { margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
 
-.links { padding: 30px 0 8px; }
-.links h3 { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; text-align: center; margin-bottom: 16px; }
-.link-btn {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  text-decoration: none; border-radius: 12px; padding: 17px 0;
-  font-size: 15px; font-weight: 700; margin-bottom: 9px;
-}
-.link-blog { background: #03C75A; color: #fff; }
-.link-site { background: #fff; color: #6E1A2A; border: 1.5px solid #8E2237; }
-.link-lawtalk { background: #2F4BD7; color: #fff; }
+/* ── 푸터 ── */
+footer { margin-top: 52px; padding: 30px 22px 28px; text-align: center; font-size: 13px; line-height: 1.9; color: var(--muted); border-top: 1px solid var(--line); }
+.foot-links { margin-bottom: 14px; font-size: 14px; }
+.foot-links a { color: var(--gold-deep); font-weight: 700; text-decoration: none; margin: 0 8px; }
 
-.steps { padding: 30px 0 8px; }
-.step { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,0.55); border-radius: 14px; padding: 15px 16px; margin-bottom: 8px; }
-.step-num { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #9E7C54; flex-shrink: 0; }
-.step b { font-size: 14.5px; }
-.step p { font-size: 12.5px; color: #7A6558; margin-top: 3px; line-height: 1.7; }
-
-footer { text-align: center; padding: 34px 22px 26px; font-size: 11px; color: #A08D80; line-height: 1.9; }
-footer a { color: #9E7C54; text-decoration: none; }
-
+/* ── 하단 고정바 ── */
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   display: flex; gap: 8px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
-  background: rgba(244,227,220,0.94); backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(110,26,42,0.12);
+  background: rgba(19,16,17,0.96); backdrop-filter: blur(8px);
 }
-.bottom-bar a {
-  flex: 1; text-align: center; text-decoration: none; border-radius: 12px;
-  padding: 16px 0; font-size: 15px; font-weight: 700; white-space: nowrap;
-}
-.bar-call { background: #fff; color: #6E1A2A; border: 1.5px solid #8E2237; }
-.bar-kakao { background: #FEE500; color: #3C1E1E; }
-.bar-apply { background: #8E2237; color: #fff; }
-.form-kakao {
-  display: block; text-align: center; text-decoration: none;
-  margin-top: 12px; padding: 15px 0; border-radius: 10px;
-  background: #FEE500; color: #3C1E1E; font-size: 14.5px; font-weight: 700;
-}
-.form-kakao-note { text-align: center; font-size: 12px; color: #A08D80; margin-top: 8px; }
+.bottom-bar a { display: flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 12px; padding: 17px 0; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.bar-call { flex: 0 0 56px; background: #2A2425; color: var(--gold); font-size: 20px; }
+.bar-kakao { flex: 1; background: #FEE500; color: #3C1E1E; }
+.bar-apply { flex: 1.6; background: var(--gold); color: #1E1916; }
 
 .toast {
-  position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%) translateY(16px);
-  background: #2A2522; color: #fff; font-size: 14px; padding: 13px 26px; border-radius: 999px;
+  position: fixed; left: 50%; bottom: 112px; transform: translateX(-50%) translateY(16px);
+  background: var(--night); color: #fff; font-size: 15px; padding: 14px 26px; border-radius: 999px;
   opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 60; white-space: nowrap;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -190,147 +176,141 @@ footer a { color: #9E7C54; text-decoration: none; }
 </head>
 <body>
 
-<div class="topbar">
-  <div class="brand">유책메이트</div>
-  <div class="brand-sub">상간소송의 정석</div>
-</div>
-
-<div class="wrap">
-
-  <div class="hero">
-    <div class="hero-quote">[ 울고만 있기엔, 내 인생이 아깝잖아요 ]</div>
-    <h1>위자료는 제대로,<br><span class="gold">컴백은 화려하게.</span></h1>
-    <p class="hero-sub">대형로펌 가사전담팀 출신 변호사가<br>상간소송의 처음부터 끝까지 대신 싸웁니다.</p>
-    <img class="hero-img" src="landing-fashion.png" alt="화려하게 걸어가는 여성 일러스트">
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">유책메이트</div>
+    <div class="eyebrow">상간소송, 처음부터 끝까지</div>
+    <h1>김채린 변호사가<br><span class="gold">직접 합니다.</span></h1>
+    <div class="portrait"><img src="expert-photo-sm.jpg" alt="김채린 변호사"></div>
+    <div class="who">김채린 변호사</div>
+    <div class="who-cred">대형로펌 가사전담팀 출신 · 이혼/상간소송 전문</div>
+    <p class="hero-sub">상담, 서면, 법정출석까지<br><b>김채린 변호사가 직접 합니다.</b></p>
+    <a class="cta hero-cta" href="#apply">김채린 변호사에게 상담 신청하기</a>
+    <p class="cta-note">연락처만 남기면 끝. 상담 내용은 변호사만 확인합니다.</p>
   </div>
+</header>
 
-  <div class="trust">
-    <span>1:1 전화상담</span>
-    <span>대표 변호사 직접 수행</span>
-    <span>100% 비밀 보장</span>
-  </div>
+<main class="wrap">
 
-  <div class="price-card">
-    <h2>상간소송 비용, 숨기지 않습니다</h2>
-    <p class="price-sub">유책메이트는 모든 서비스 비용을 정찰제로 공개합니다</p>
-    <div class="price-table">
-      <div class="price-row-item">
-        <div class="p-name">전략 진단 리포트<span>소송 가능성 · 증거 · 예상 위자료 분석</span></div>
-        <div class="p-val">15만원</div>
+  <section class="sec">
+    <h2>혹시 지금,<br>이런 상황이신가요?</h2>
+    <ul class="checks">
+      <li>외도 사실을 알게 됐지만, 무엇부터 해야 할지 모르겠다</li>
+      <li>지금 가진 증거로 소송이 되는지 확신이 없다</li>
+      <li>위자료를 얼마나 받을 수 있는지 알고 싶다</li>
+      <li>상대방이 증거를 지우거나 잠적할까 불안하다</li>
+      <li>소장을 받았는데, 무엇부터 해야 할지 모르겠다</li>
+    </ul>
+    <div class="urgent">
+      <strong>증거는 시간이 지날수록 사라집니다.</strong>
+      <p>상간소송 청구에는 기한이 있습니다.<br>손해와 상대방을 안 날부터 3년.<br>처음에 어떻게 대응하느냐가 결과를 바꿉니다.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>유책메이트가<br><span class="accent">다른 세 가지</span></h2>
+    <div class="points">
+      <div class="point">
+        <div class="point-num">01</div>
+        <div><h3>처음부터 끝까지, 변호사가 직접</h3><p>상담, 서면, 법정출석까지<br>김채린 변호사가 직접 합니다.</p></div>
       </div>
-      <div class="price-row-item">
-        <div class="p-name">내용증명<span>작성 · 발송 지원</span></div>
-        <div class="p-val">110만원</div>
+      <div class="point">
+        <div class="point-num">02</div>
+        <div><h3>비용을 먼저 공개합니다</h3><p>"상담 후에 알려드릴게요"라고 하지 않습니다.<br>선임 전에 비용을 확인하세요.</p></div>
       </div>
-      <div class="price-row-item">
-        <div class="p-name">합의 대행<span>협상 대행 · 합의서 작성</span></div>
-        <div class="p-val">착수 110만원<small>부터</small></div>
-      </div>
-      <div class="price-row-item hl">
-        <div class="p-name">올인원 풀케어 패키지<span>전략 수립부터 종결까지<br>전 과정 수행</span></div>
-        <div class="p-val">착수금 440만원<small> + 성공보수 5%</small></div>
-      </div>
-    </div>
-    <a class="price-all" href="https://blog.naver.com/affairs152/224401015444" target="_blank" rel="noopener">전체 비용표 자세히 보기 →</a>
-    <p class="price-tiny">표시된 금액은 기본 기준이며,<br>사건의 난이도와 청구 규모에 따라 달라질 수 있습니다.</p>
-  </div>
-
-  <div class="lawyer-card">
-    <img class="lawyer-photo" src="expert-photo-sm.jpg" alt="김채린 변호사">
-    <div class="lawyer-info">
-      <div class="l-name">김채린 <span>변호사</span></div>
-      <div class="l-desc">대형로펌 가사전담팀 출신 · 이혼/상간소송 전문<br>상담부터 종결까지 <b>김채린 변호사가 직접</b> 수행합니다.</div>
-    </div>
-  </div>
-
-  <form class="form-card" id="apply" onsubmit="return handleAdSubmit(event)">
-    <h2>전화상담 신청</h2>
-    <p class="form-note">남겨주시면 변호사가 직접 확인 후 연락드립니다.<br>모든 내용은 비밀이 보장됩니다.</p>
-
-    <div class="field">
-      <label for="ad-name">성함</label>
-      <input type="text" id="ad-name" placeholder="성함을 입력해주세요" autocomplete="name">
-    </div>
-    <div class="field">
-      <label for="ad-phone">연락처 <span class="lock">🔒 비밀 보장</span></label>
-      <input type="tel" id="ad-phone" placeholder="010-0000-0000" autocomplete="tel">
-      <p class="field-hint">입력하신 정보는 변호사만 확인하며, 상담 외 용도로 쓰지 않습니다.</p>
-    </div>
-    <div class="field">
-      <label for="ad-status">현재 상황</label>
-      <select id="ad-status">
-        <option value="">선택해주세요</option>
-        <option>배우자의 외도를 알게 됐어요</option>
-        <option>증거를 모으는 중이에요</option>
-        <option>위자료 청구를 준비하고 있어요</option>
-        <option>소장을 받았어요</option>
-        <option>아직 알아보는 중이에요</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>편한 연락 방식</label>
-      <div class="radio-row">
-        <label><input type="radio" name="ad-contact" value="전화" checked> 전화</label>
-        <label><input type="radio" name="ad-contact" value="문자 먼저"> 문자 먼저</label>
+      <div class="point">
+        <div class="point-num">03</div>
+        <div><h3>상담 내용은 변호사만 봅니다</h3><p>남겨주신 정보는 상담 외의 용도로 쓰지 않습니다.</p></div>
       </div>
     </div>
-    <div class="field">
-      <label for="ad-time">연락 가능한 시간대</label>
-      <select id="ad-time">
-        <option>아무 때나 괜찮아요</option>
-        <option>오전 (9시~12시)</option>
-        <option>오후 (12시~18시)</option>
-        <option>저녁 (18시~21시)</option>
-      </select>
+  </section>
+
+  <section class="sec">
+    <h2>결과로 말씀드립니다</h2>
+    <div class="results">
+      <div class="result"><div class="result-num">5,000만원</div><div class="result-label">위자료<br>인정</div></div>
+      <div class="result"><div class="result-num">전부 기각</div><div class="result-label">피고 방어<br>성공</div></div>
+      <div class="result"><div class="result-num">6주</div><div class="result-label">조정<br>성립</div></div>
     </div>
-
-    <label class="agree"><input type="checkbox" id="ad-agree"> 개인정보 수집·이용에 동의합니다.</label>
-    <button class="submit-btn" type="submit">상담 신청하기</button>
-    <a class="form-kakao" href="https://open.kakao.com/o/sl0hQiEh" target="_blank" rel="noopener">💬 전화번호 남기기가 부담스러우시면, 카카오톡으로 문의하기</a>
-    <p class="privacy-tiny">수집 항목: 성함·연락처 · 이용 목적: 상담 연락</p>
-  </form>
-
-  <div class="results">
-    <h3>유책메이트가 만든 결과들</h3>
-    <div class="result-grid">
-      <div class="result-card"><div class="result-num">5,000만</div><div class="result-label">위자료<br>인정</div></div>
-      <div class="result-card"><div class="result-num">전부 기각</div><div class="result-label">피고 방어<br>성공</div></div>
-      <div class="result-card"><div class="result-num">6주</div><div class="result-label">신속 조정<br>성립</div></div>
+    <p class="fine">실제 사건 결과이며, 결과는 사건에 따라 다를 수 있습니다.</p>
+    <div class="review">
+      <div class="review-q">불안할 때마다 차분한 목소리로 위안이 되었습니다</div>
+      <div class="review-meta"><span>이혼조정 의뢰인</span></div>
     </div>
-    <p class="result-foot">실제 사건 결과이며, 결과는 사건에 따라 다를 수 있습니다.</p>
-  </div>
+  </section>
 
-  <div class="price-link">
-    <a class="price-btn" href="https://blog.naver.com/affairs152/224401015444" target="_blank" rel="noopener">상간소송 변호사 비용 확인하기</a>
-    <p class="price-note">유책메이트는 비용을 숨김없이 투명하게 공개합니다.</p>
-  </div>
+  <section class="sec">
+    <h2>비용, 숨기지 않습니다</h2>
+    <div class="price">
+      <div class="price-row"><span class="nm">전략 진단 리포트</span><span class="vl">15만원</span></div>
+      <div class="price-row"><span class="nm">내용증명</span><span class="vl">110만원</span></div>
+      <div class="price-row"><span class="nm">합의 대행</span><span class="vl">착수 110만원<small> 부터</small></span></div>
+      <div class="price-row hl"><span class="nm">올인원 풀케어 · 전 과정 수행</span><span class="vl">착수금 440만원<small> + 성공보수 5%</small></span></div>
+      <a class="price-more price-btn" href="https://www.yucheckmate.com/yuchaekmate_pricing" target="_blank" rel="noopener">전체 비용표 보기 →</a>
+      <p class="fine">사건 난이도·청구 규모에 따라 달라질 수 있습니다.</p>
+    </div>
+  </section>
 
-  <div class="steps">
-    <h3>신청 후 이렇게 진행됩니다</h3>
-    <div class="step"><div class="step-num">01</div><div><b>상담 신청</b><p>30초면 충분합니다. 남겨주신 정보는 변호사만 확인합니다.</p></div></div>
-    <div class="step"><div class="step-num">02</div><div><b>변호사 직접 연락</b><p>사건 개요를 듣고 소송 가능성과 방향을 안내드립니다.</p></div></div>
-    <div class="step"><div class="step-num">03</div><div><b>맞춤 전략 설계</b><p>증거·목표에 맞춰 소송, 합의, 방어 중 가장 유리한 길을 설계합니다.</p></div></div>
-  </div>
+  <section class="form-sec">
+    <form class="form-card" id="apply" onsubmit="return handleAdSubmit(event)">
+      <h2>내 사건,<br>지금 확인해보세요</h2>
+      <p class="form-lead">김채린 변호사가 직접 연락드립니다.</p>
+      <ul class="gets">
+        <li>소송이 되는 사건인지 1차 검토</li>
+        <li>예상 위자료 범위 안내</li>
+        <li>지금 하지 말아야 할 행동 안내</li>
+      </ul>
 
-  <div class="links">
-    <h3>더 알아보고 싶다면</h3>
-    <a class="link-btn link-blog" href="https://blog.naver.com/affairs152" target="_blank" rel="noopener">네이버 블로그 바로가기</a>
-    <a class="link-btn link-site" href="https://www.yucheckmate.com/" target="_blank" rel="noopener">유책메이트 사이트 바로가기</a>
-    <a class="link-btn link-lawtalk" href="https://www.lawtalk.co.kr/directory/profile/7518-%EA%B9%80%EC%B1%84%EB%A6%B0" target="_blank" rel="noopener">로톡 프로필 바로가기</a>
-  </div>
+      <div class="field">
+        <label for="ad-phone">연락처</label>
+        <input type="tel" id="ad-phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+        <p class="field-hint">성함은 통화할 때 여쭙습니다.<br>🔒 남겨주신 번호는 변호사만 확인합니다.</p>
+      </div>
 
-</div>
+      <div class="field">
+        <span class="field-label">현재 상황 <span class="opt">(선택)</span></span>
+        <div class="chips" id="status-chips">
+          <button type="button" class="chip" data-v="외도를 알게 됐어요">외도를 알게 됐어요</button>
+          <button type="button" class="chip" data-v="증거를 모으는 중이에요">증거를 모으는 중</button>
+          <button type="button" class="chip" data-v="위자료 청구를 준비하고 있어요">위자료 청구 준비</button>
+          <button type="button" class="chip" data-v="소장을 받았어요">소장을 받았어요</button>
+        </div>
+        <input type="hidden" id="ad-status" value="">
+      </div>
+
+      <div class="field">
+        <span class="field-label">편한 연락 방식</span>
+        <div class="seg">
+          <label><input type="radio" name="ad-contact" value="전화" checked> 전화</label>
+          <label><input type="radio" name="ad-contact" value="문자 먼저"> 문자 먼저</label>
+        </div>
+      </div>
+
+      <label class="agree"><input type="checkbox" id="ad-agree"> <span>개인정보 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">보기</a></span></label>
+      <button class="submit" type="submit">상담 신청하기</button>
+      <p class="no-obligation">신청한다고 선임해야 하는 것은 아닙니다.</p>
+      <p class="flow">신청 → 변호사 직접 연락 → 전략 안내</p>
+      <a class="kakao-alt form-kakao" href="https://open.kakao.com/o/sl0hQiEh" target="_blank" rel="noopener">💬 전화가 부담되면 카톡으로 문의</a>
+      <p class="privacy-tiny">수집 항목: 연락처 · 이용 목적: 상담 연락</p>
+    </form>
+  </section>
+
+</main>
 
 <footer>
+  <div class="foot-links">
+    <a class="link-blog" href="https://blog.naver.com/affairs152" target="_blank" rel="noopener">네이버 블로그</a>
+    <a class="link-site" href="https://www.yucheckmate.com/" target="_blank" rel="noopener">홈페이지</a>
+    <a class="link-lawtalk" href="https://www.lawtalk.co.kr/directory/profile/7518-%EA%B9%80%EC%B1%84%EB%A6%B0" target="_blank" rel="noopener">로톡 프로필</a>
+  </div>
   광고책임변호사 김채린 | 변호사 김채린 법률사무소<br>
-  사업자등록번호 761-50-01093 | 대표번호 050-5674-6192<br>
-  <a href="https://www.yucheckmate.com/">www.yucheckmate.com</a>
+  사업자등록번호 761-50-01093 | 대표번호 050-5674-6192
 </footer>
 
 <div class="bottom-bar">
-  <a class="bar-call" href="tel:050-5674-6192">전화 상담</a>
+  <a class="bar-call" href="tel:050-5674-6192" aria-label="전화 상담">☎</a>
   <a class="bar-kakao" href="https://open.kakao.com/o/sl0hQiEh" target="_blank" rel="noopener">카톡 상담</a>
-  <a class="bar-apply" href="#apply">상담 신청</a>
+  <a class="bar-apply" href="#apply">상담 신청하기</a>
 </div>
 
 <div class="toast" id="ad-toast">신청이 완료되었습니다. 곧 연락드리겠습니다.</div>
@@ -354,23 +334,31 @@ window.__col = collection;
 window.__fbReady = true;
 </script>
 <script>
+document.querySelectorAll('#status-chips .chip').forEach(function (chip) {
+  chip.addEventListener('click', function () {
+    var on = chip.classList.contains('on');
+    document.querySelectorAll('#status-chips .chip').forEach(function (c) { c.classList.remove('on'); });
+    if (!on) chip.classList.add('on');
+    document.getElementById('ad-status').value = on ? '' : chip.dataset.v;
+  });
+});
+
 function handleAdSubmit(e) {
   e.preventDefault();
-  var name = document.getElementById('ad-name').value.trim();
+  var name = '(성함 미기재)';
   var phone = document.getElementById('ad-phone').value.trim();
   var status = document.getElementById('ad-status').value;
   var contact = document.querySelector('input[name=ad-contact]:checked').value;
   var agree = document.getElementById('ad-agree').checked;
-  if (!name || !phone) { alert('성함과 연락처를 입력해주세요.'); return false; }
-  if (!agree) { alert('개인정보 수집에 동의해주세요.'); return false; }
+  if (!phone) { alert('연락처를 입력해주세요.'); return false; }
+  if (!agree) { alert('개인정보 수집·이용에 동의해주세요.'); return false; }
   if (window.logLandingEvent) window.logLandingEvent('form_submit');
 
   var btn = e.target.querySelector('button[type=submit]');
   btn.textContent = '전송 중...';
   btn.disabled = true;
 
-  var time = document.getElementById('ad-time').value;
-  var desc = '상황: ' + (status || '미선택') + ' / 연락방식: ' + contact + ' / 가능 시간: ' + time;
+  var desc = '상황: ' + (status || '미선택') + ' / 연락방식: ' + contact;
   var data = {
     form_type: '광고 랜딩 상담',
     name: name, phone: phone, desc: desc,
@@ -380,6 +368,8 @@ function handleAdSubmit(e) {
 
   function onDone() {
     e.target.reset();
+    document.getElementById('ad-status').value = '';
+    document.querySelectorAll('#status-chips .chip').forEach(function (c) { c.classList.remove('on'); });
     var toast = document.getElementById('ad-toast');
     toast.classList.add('show');
     setTimeout(function () { toast.classList.remove('show'); }, 3000);
@@ -446,6 +436,7 @@ function handleAdSubmit(e) {
   bind('a[href^="tel:"]', 'click_call');
   bind('.bar-kakao, .form-kakao', 'click_kakao');
   bind('.price-btn', 'click_price');
+  bind('.hero-cta', 'click_hero_cta');
   bind('.bar-apply', 'click_apply_bar');
   bind('.link-blog', 'click_blog');
   bind('.link-site', 'click_site');
