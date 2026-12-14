@@ -104,6 +104,13 @@ a { color: inherit; }
 .price-row.hl .vl { display: block; margin-top: 4px; }
 .price-more { display: block; margin-top: 16px; text-align: center; font-size: 15px; font-weight: 700; color: var(--gold-deep); text-decoration: none; }
 .price .fine { margin-top: 8px; }
+/* 비용표 항목 설명과 표 아래 신청 버튼 */
+.price-row .nm small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); line-height: 1.5; }
+.price-row .vl { text-align: right; }
+.price-row.hl .vl { text-align: left; }
+.price-foot { margin-top: 14px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+.price-cta { margin-top: 14px; box-shadow: none; background: var(--night); color: var(--gold); font-size: 18px; padding: 18px 0; }
+.price-cta-note { margin-top: 10px; text-align: center; font-size: 14px; color: var(--muted); }
 
 /* ── 신청 폼 ── */
 .form-sec { padding-top: 52px; }
@@ -239,11 +246,14 @@ footer { margin-top: 52px; padding: 30px 22px 28px; text-align: center; font-siz
   <section class="sec">
     <h2>비용, 숨기지 않습니다</h2>
     <div class="price">
-      <div class="price-row"><span class="nm">전략 진단 리포트</span><span class="vl">15만원</span></div>
       <div class="price-row"><span class="nm">내용증명</span><span class="vl">110만원</span></div>
       <div class="price-row"><span class="nm">합의 대행</span><span class="vl">착수 110만원<small> 부터</small></span></div>
+      <div class="price-row"><span class="nm">법정 출석 지원<small>조정 · 변론기일 출석</small></span><span class="vl">1기일 77만원</span></div>
+      <div class="price-row"><span class="nm">맞춤형 서면 작성<small>소장 · 답변서 · 준비서면</small></span><span class="vl">165만원<small> 부터</small></span></div>
       <div class="price-row hl"><span class="nm">올인원 풀케어 · 전 과정 수행</span><span class="vl">착수금 440만원<small> + 성공보수 5%</small></span></div>
-      <a class="price-more price-btn" href="https://www.lawtalk.co.kr/posts/186265" target="_blank" rel="noopener">전체 비용표 보기 →</a>
+      <p class="price-foot">'부터'가 붙은 항목은 사건의 난이도와 청구 규모에 따라 추가비용이 있을 수 있습니다. 정확한 금액은 상담에서 안내드립니다.</p>
+      <a class="cta price-cta" href="#apply">내 사건은 얼마일지 물어보기</a>
+      <p class="price-cta-note">연락처만 남기면 끝. 신청한다고 선임해야 하는 것은 아닙니다.</p>
     </div>
   </section>
 
@@ -420,6 +430,7 @@ function handleAdSubmit(e) {
   bind('.bar-kakao, .form-kakao', 'click_kakao');
   bind('.price-btn', 'click_price');
   bind('.hero-cta', 'click_hero_cta');
+  bind('.price-cta', 'click_price_cta');
   bind('.bar-apply', 'click_apply_bar');
   bind('.link-blog', 'click_blog');
   bind('.link-site', 'click_site');
